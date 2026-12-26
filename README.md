@@ -1,10 +1,8 @@
-# Une petite question… 💌
+# Chaud au cœur
 
-Une application React pour créer une invitation personnalisée, l’envoyer sur WhatsApp et organiser un premier rendez-vous.
+Une application React pour écrire une lettre à quelqu'un qui compte (amour, amitié, famille, merci) et l'envoyer en un lien sur WhatsApp.
 
 ## Démarrer
-
-Depuis ce dossier :
 
 ```sh
 npm install
@@ -20,12 +18,20 @@ npm run build
 
 ## Parcours
 
-1. Renseigne les prénoms, les numéros WhatsApp et les options de rendez-vous.
-2. Choisis un thème, une musique et écris éventuellement une petite carte.
-3. Génère le lien, teste l’invitation puis partage-la sur WhatsApp.
-4. La personne répond, découvre la carte et choisit le lieu, le jour, l’heure et l’ambiance.
-5. Sa confirmation ouvre WhatsApp avec un récapitulatif et un lien vers la carte finale.
+1. **Pour qui** : les prénoms et l'occasion.
+2. **Tes mots** : jusqu'à cinq pages avec des débuts de phrases, un bouquet, une lettre et, si on le souhaite, une question.
+3. **L'envoi** : papier, musique, date d'ouverture et numéros WhatsApp.
 
-Les invitations (`#i…`) et les confirmations (`#r…`) transportent leurs données dans le fragment de l’URL. Aucun serveur ni base de données n’est requis. Les liens ne sont pas privés : toute personne qui les possède peut lire les informations qu’ils contiennent.
+La personne brise le sceau, lit les pages, fait éclore le bouquet et ouvre la lettre. S'il y a une question, elle répond oui, « on en parle d'abord » ou non. Un oui mène au choix du moment, puis à un ticket à garder en image. Rien n'est envoyé sans son accord.
 
-Les numéros du Congo-Brazzaville sont saisis normalement ; le préfixe `242` est ajouté automatiquement aux numéros locaux. La musique synthétisée par la page commence uniquement après une interaction, conformément aux restrictions de lecture automatique des navigateurs.
+## Où modifier quoi
+
+- `src/lib/content.js` : nom du site, occasions, débuts de phrases, papiers, lettre d'exemple.
+- `src/lib/link.js` : création et lecture des liens. Les liens de la première version restent lisibles.
+- `src/components/` : accueil, écriture, lecture, enveloppe, bouquet et ticket.
+
+## Confidentialité
+
+Les lettres (`#i…`) et les réponses (`#r…`) voyagent dans le fragment de l'URL : il n'y a ni serveur ni base de données. Toute personne qui a le lien peut lire son contenu, y compris le numéro WhatsApp de l'auteur. La date d'ouverture est une surprise, pas une protection : une personne technique peut lire la lettre avant. Le brouillon reste dans le navigateur de l'auteur.
+
+Les numéros locaux du Congo-Brazzaville reçoivent automatiquement le préfixe `242`.
